@@ -1,5 +1,8 @@
 # Changelog
 
+## v009 (2026-12-30)
+- Removed `notifications` permission and all browser desktop toast notifications (`chrome.notifications`); status is indicated exclusively by the extension icon badge (`✓` / `!` / `?`).
+
 ## v008 (2026-12-30)
 - Added automatic GitHub Releases update check (`checkForUpdates` in `background.js`) with in-popup download banner (`⬆️ Доступно обновление — Скачать`).
 - Redesigned `GIN-BookmarkSync_Setup_v008.cmd` with colored Cyan/Yellow/Green console output, horizontal `=` dividers (zero vertical borders), and clear step-by-step instructions.

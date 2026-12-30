@@ -431,17 +431,6 @@ async function startAndPollDeviceFlow() {
   }
 
   await setState({ pendingUserCode: data.user_code, lastError: "" });
-  try {
-    await chrome.notifications.create("gin_device_code", {
-      type: "basic",
-      iconUrl: "icons/icon128.png",
-      title: "GIN-BookmarkSync — Код для GitHub",
-      message: `Введите этот код на странице GitHub: ${data.user_code}`,
-      requireInteraction: true,
-    });
-  } catch {
-    // Notifications may be disabled by OS
-  }
   // Run background polling loop so popup closing on tab focus doesn't interrupt auth
   pollInBackground(data.device_code, (data.interval || 5) * 1000, data.expires_in || 900);
   return data;
